@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Register() {
   const nameRef = useRef()
@@ -7,6 +7,7 @@ function Register() {
   const pswRef = useRef()
   const confirmRef = useRef()
   const [message, setMessage] = useState("")
+  const nav=useNavigate()
 
   function handleRegister() {
     const name = nameRef.current.value.trim()
@@ -50,12 +51,15 @@ function Register() {
 
     if (existingUser) {
       setMessage("User already registered. Please login")
+      setTimeout(()=>nav("/login"))
       return
     }
 
     users.push(user)
     localStorage.setItem("users", JSON.stringify(users))
     setMessage("Registered successfully")
+    setTimeout(()=>nav("/login"))
+
   }
 
   return (

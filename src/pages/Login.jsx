@@ -36,6 +36,7 @@ function Login() {
     }
 
     setMessage("Incorrect Details")
+    setTimeout(()=>navigate("/register"),1000)
   }
 
   return (
