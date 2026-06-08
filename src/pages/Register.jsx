@@ -51,14 +51,14 @@ function Register() {
 
     if (existingUser) {
       setMessage("User already registered. Please login")
-      setTimeout(()=>nav("/login"))
+      setTimeout(()=>nav("/login"),2000)
       return
     }
 
     users.push(user)
     localStorage.setItem("users", JSON.stringify(users))
     setMessage("Registered successfully")
-    setTimeout(()=>nav("/login"))
+    setTimeout(()=>nav("/login"),2000)
 
   }
 
